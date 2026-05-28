@@ -4,7 +4,6 @@
 # RAG AI Knowledge Assistant
 
 ![alt text](chat.png)
-![alt text](chat.png)
 ![alt text](eval-response.png)
 ![alt text](sources.png)
 ![alt text](analytics.png)
