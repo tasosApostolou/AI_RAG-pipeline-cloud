@@ -3,13 +3,13 @@
 
 # RAG AI Knowledge Assistant
 
-![alt text](screenshots\chat.png)
-![Demo Image](screenshots\chat.png)
-![alt text](screenshots\eval-response.png)
-![alt text](screenshots\sources.png)
-![alt text](screenshots\analytics.png)
-![alt text](screenshots\documents.png)
-![alt text](screenshots\settings.png)
+![alt text](chat.png)
+![alt text](chat.png)
+![alt text](eval-response.png)
+![alt text](sources.png)
+![alt text](analytics.png)
+![alt text](documents.png)
+![alt text](settings.png)
 
 
 This project is a simple Retrieval-Augmented Generation (RAG) application designed for intelligent document question-answering over private knowledge bases.
