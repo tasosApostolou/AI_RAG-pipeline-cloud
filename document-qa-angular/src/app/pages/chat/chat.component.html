@@ -1,0 +1,155 @@
+
+<div class="chat-layout">
+  <section class="chat-panel">
+    <div class="chat-header">
+      <div>
+        <h3>Ask your documents</h3>
+        <p>Retrieve answers with sources from your knowledge base.</p>
+      </div>
+
+      <div class="chat-actions">
+
+        <label class="hyde-toggle">
+          <input type="checkbox" [(ngModel)]="useHyde" />
+          HyDE mode
+        </label>
+
+        <label class="hyde-toggle">
+          <input type="checkbox" [(ngModel)]="useEvaluation" />
+          Evaluation
+        </label>
+      </div>
+    </div>
+
+    <div class="messages">
+      @for (msg of messages; track $index) {
+        <div class="message-row" [class.user-row]="msg.role === 'user'">
+          <div class="avatar">
+            {{ msg.role === 'user' ? 'You' : 'AI' }}
+          </div>
+
+          <div class="message-card">
+            <p>{{ msg.content }}</p>
+
+            @if (msg.sources && msg.sources.length > 0) {
+              <div class="sources">
+                <h4>Sources</h4>
+
+                @for (source of msg.sources; track $index) {
+                  <div class="source">
+                    <strong>{{ source.source }}</strong>
+                    <p>{{ source.chunk }}</p>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (loading) {
+        <div class="message-row">
+          <div class="avatar">AI</div>
+
+          <div class="message-card loading-card">
+            Thinking<span>.</span><span>.</span><span>.</span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="composer">
+      <input
+        [(ngModel)]="question"
+        (keyup.enter)="sendQuestion()"
+        placeholder="Ask something about your uploaded documents..."
+      />
+
+      <button (click)="sendQuestion()" [disabled]="loading">
+        Send
+      </button>
+    </div>
+  </section>
+
+  <aside class="side-card">
+    <h3>Session</h3>
+
+    @if (latestEvaluation) {
+      <div class="evaluation-card">
+        <div class="evaluation-header">
+          <span>Evaluation</span>
+          <strong>{{ latestEvaluation.overall }}/5</strong>
+        </div>
+
+        <div class="score-row">
+          <div class="score-label">
+            <span>Relevance</span>
+            <strong>{{ latestEvaluation.relevance_score }}/5</strong>
+          </div>
+
+          <div class="score-bar">
+            <div
+              class="score-fill"
+              [style.width.%]="scorePercent(latestEvaluation.relevance_score)"
+            ></div>
+          </div>
+        </div>
+
+        <div class="score-row">
+          <div class="score-label">
+            <span>Faithfulness</span>
+            <strong>{{ latestEvaluation.faithfulness_score }}/5</strong>
+          </div>
+
+          <div class="score-bar">
+            <div
+              class="score-fill"
+              [style.width.%]="scorePercent(latestEvaluation.faithfulness_score)"
+            ></div>
+          </div>
+        </div>
+
+        <!-- @if (latestEvaluation.keyword_coverage !== undefined) {
+          <div class="score-row">
+            <div class="score-label">
+              <span>Keyword coverage</span>
+              <strong>
+                {{ coveragePercent(latestEvaluation.keyword_coverage) }}%
+              </strong>
+            </div>
+
+            <div class="score-bar">
+              <div
+                class="score-fill"
+                [style.width.%]="coveragePercent(latestEvaluation.keyword_coverage)"
+              ></div>
+            </div>
+          </div>
+        } -->
+
+        @if (latestEvaluation.reasoning) {
+          <div class="evaluation-reasoning">
+            <span>Reasoning</span>
+            <p>{{ latestEvaluation.reasoning }}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-evaluation">
+        <span>Evaluation</span>
+        <p>Enable Evaluation and ask a question to see the scores.</p>
+      </div>
+    }
+
+    @if (tokenInfo) {
+      <div class="metric">
+        <span>Token info</span>
+        <strong>{{ tokenInfo }}</strong>
+      </div>
+    }
+
+    <button class="clear-btn" (click)="clearChat()">
+      Clear conversation
+    </button>
+  </aside>
+</div>

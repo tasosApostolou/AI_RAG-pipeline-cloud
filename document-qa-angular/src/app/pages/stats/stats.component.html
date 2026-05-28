@@ -1,0 +1,91 @@
+
+
+<section class="stats-page">
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">Knowledge base</span>
+      <h2>Analytics Overview</h2>
+      <p>Monitor your indexed documents, chunks and active knowledge sources.</p>
+    </div>
+
+    <div class="actions">
+      <button class="secondary-btn" (click)="loadStats()">
+        🔄 Refresh
+      </button>
+
+      <button class="danger-btn" (click)="clearDatabase()">
+        🗑️ Clear Database
+      </button>
+    </div>
+  </div>
+
+  @if (status) {
+    <div class="status-banner">
+      {{ status }}
+    </div>
+  }
+
+  @if (stats) {
+    <div class="metric-grid">
+      <article class="metric-card">
+        <div class="metric-icon">🧩</div>
+        <div>
+          <span>Total chunks</span>
+          <strong>{{ stats.total_chunks }}</strong>
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-icon">📄</div>
+        <div>
+          <span>Unique sources</span>
+          <strong>{{ stats.unique_sources }}</strong>
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-icon">🧠</div>
+        <div>
+          <span>Vector store</span>
+          <strong>ChromaDB</strong>
+        </div>
+      </article>
+    </div>
+
+    <div class="documents-card">
+      <div class="documents-header">
+        <div>
+          <h3>Indexed documents</h3>
+          <p>Files currently available for retrieval.</p>
+        </div>
+
+        <span class="document-count">
+          {{ stats.sources.length }} files
+        </span>
+      </div>
+
+      @if (stats.sources.length > 0) {
+        <div class="document-list">
+          @for (source of stats.sources; track source) {
+            <div class="document-row">
+              <div class="file-icon">📘</div>
+
+              <div class="file-info">
+                <strong>{{ source }}</strong>
+                <span>Available in knowledge base</span>
+              </div>
+
+              <span class="file-badge">Indexed</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <h3>No documents yet</h3>
+          <p>Upload your first PDF, TXT, Markdown or DOCX file to start asking questions.</p>
+        </div>
+      }
+    </div>
+  }
+</section>

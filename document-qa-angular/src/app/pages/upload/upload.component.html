@@ -1,0 +1,143 @@
+
+<section class="upload-page">
+  <div class="upload-hero">
+    <div>
+      <span class="eyebrow">Knowledge Base</span>
+      <h2>Upload Documents</h2>
+      <p>
+        Add private documents to DocuMind and transform them into searchable,
+        source-grounded knowledge.
+      </p>
+    </div>
+
+    <div class="upload-badge">
+      <span class="badge-dot"></span>
+      RAG ingestion
+    </div>
+  </div>
+
+  <div class="upload-grid">
+    <section class="upload-card main-upload-card">
+      <div class="card-header">
+        <div>
+          <h3>Document Ingestion</h3>
+          <p>
+            Upload a supported file and let the backend load, split, embed and
+            store it in ChromaDB.
+          </p>
+        </div>
+      </div>
+
+      <label class="dropzone">
+        <input
+          type="file"
+          accept=".pdf,.txt,.md,.docx"
+          (change)="onFileSelected($event)"
+        />
+
+        <div class="dropzone-icon">⬆️</div>
+
+        <div>
+          <strong>
+            {{ selectedFile ? selectedFile.name : 'Choose a document' }}
+          </strong>
+
+          <p>
+            {{
+              selectedFile
+                ? fileSize()
+                : 'PDF, TXT, Markdown and DOCX files are supported'
+            }}
+          </p>
+        </div>
+      </label>
+
+      @if (selectedFile) {
+        <div class="selected-file">
+          <div>
+            <span>Selected file</span>
+            <strong>{{ selectedFile.name }}</strong>
+          </div>
+
+          <button
+            class="ghost-btn"
+            type="button"
+            (click)="clearSelection()"
+            [disabled]="uploading"
+          >
+            Remove
+          </button>
+        </div>
+      }
+
+      <div class="actions">
+        <button
+          class="primary-btn"
+          type="button"
+          (click)="upload()"
+          [disabled]="uploading"
+        >
+          {{ uploading ? 'Indexing...' : 'Ingest Document' }}
+        </button>
+      </div>
+
+      @if (status) {
+        <div class="status-message">
+          {{ status }}
+        </div>
+      }
+    </section>
+
+    <aside class="upload-card info-card">
+      <div class="card-header compact">
+        <div>
+          <h3>Supported Formats</h3>
+          <p>Documents currently supported by the ingestion pipeline.</p>
+        </div>
+      </div>
+
+      <div class="format-grid">
+        <div class="format-pill">PDF</div>
+        <div class="format-pill">TXT</div>
+        <div class="format-pill">Markdown</div>
+        <div class="format-pill">DOCX</div>
+      </div>
+
+      <div class="pipeline">
+        <h4>Ingestion Pipeline</h4>
+
+        <div class="pipeline-step">
+          <span>01</span>
+          <div>
+            <strong>Load</strong>
+            <p>Files are parsed using LangChain Document Loaders.</p>
+          </div>
+        </div>
+
+        <div class="pipeline-step">
+          <span>02</span>
+          <div>
+            <strong>Split</strong>
+            <p>Text is chunked with RecursiveCharacterTextSplitter.</p>
+          </div>
+        </div>
+
+        <div class="pipeline-step">
+          <span>03</span>
+          <div>
+            <strong>Embed</strong>
+            <p>Chunks are converted into vectors with OpenAIEmbeddings.</p>
+          </div>
+        </div>
+
+        <div class="pipeline-step">
+          <span>04</span>
+          <div>
+            <strong>Store</strong>
+            <p>Embeddings and metadata are persisted in ChromaDB.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

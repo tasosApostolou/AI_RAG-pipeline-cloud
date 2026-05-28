@@ -1,0 +1,127 @@
+
+<section class="settings-page">
+  <div class="settings-hero">
+    <div>
+      <span class="eyebrow">Configuration</span>
+      <h2>Assistant Settings</h2>
+      <p>
+        Customize how DocuMind answers questions over your uploaded documents.
+      </p>
+    </div>
+
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      Runtime prompt
+    </div>
+  </div>
+
+  <div class="settings-grid">
+    <section class="settings-card prompt-card">
+      <div class="card-header">
+        <div>
+          <h3>System Prompt</h3>
+          <p>
+            This controls the assistant's behavior, tone and answer style.
+          </p>
+        </div>
+
+        <span class="char-count">
+          {{ promptLength() }} chars
+        </span>
+      </div>
+
+      <textarea
+        [(ngModel)]="systemPrompt"
+        rows="11"
+        placeholder="Write your system prompt..."
+      ></textarea>
+
+      <div class="actions">
+        <button
+          class="primary-btn"
+          (click)="applyPrompt()"
+          [disabled]="saving"
+        >
+          {{ saving ? 'Applying...' : 'Apply Prompt' }}
+        </button>
+
+        <button class="secondary-btn" (click)="resetDefault()">
+          Reset Default
+        </button>
+      </div>
+
+      @if (status) {
+        <div class="status-message">
+          {{ status }}
+        </div>
+      }
+    </section>
+
+    <aside class="settings-card presets-card">
+      <div class="card-header compact">
+        <div>
+          <h3>Prompt Presets</h3>
+          <p>Choose a ready-made assistant style.</p>
+        </div>
+      </div>
+
+      <div class="preset-list">
+        <button
+          class="preset-btn"
+          [class.active]="activePreset === 'academic'"
+          (click)="setAcademic()"
+        >
+          <span class="preset-icon">🎓</span>
+          <span>
+            <strong>Academic</strong>
+            <small>Detailed, structured, formal answers</small>
+          </span>
+        </button>
+
+        <button
+          class="preset-btn"
+          [class.active]="activePreset === 'concise'"
+          (click)="setConcise()"
+        >
+          <span class="preset-icon">✂️</span>
+          <span>
+            <strong>Concise</strong>
+            <small>Short, direct, minimal answers</small>
+          </span>
+        </button>
+
+        <button
+          class="preset-btn"
+          [class.active]="activePreset === 'kids'"
+          (click)="setKidsFriendly()"
+        >
+          <span class="preset-icon">👧</span>
+          <span>
+            <strong>Kids Friendly</strong>
+            <small>Simple, friendly explanations</small>
+          </span>
+        </button>
+
+        <button
+          class="preset-btn"
+          [class.active]="activePreset === 'default'"
+          (click)="resetDefault()"
+        >
+          <span class="preset-icon">↩️</span>
+          <span>
+            <strong>Default</strong>
+            <small>Balanced document Q&A assistant</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="hint-box">
+        <span>Tip</span>
+        <p>
+          The prompt should still tell the assistant to answer only from the
+          retrieved context, otherwise faithfulness may drop.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>

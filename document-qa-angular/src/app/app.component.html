@@ -1,0 +1,49 @@
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">QA</div>
+      <div>
+        <h1>DocuDocu</h1>
+        <span>Document Q&A</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        💬 Chat
+      </a>
+      <a routerLink="/upload" routerLinkActive="active">
+        📁 Documents
+      </a>
+      <a routerLink="/stats" routerLinkActive="active">
+        📊 Analytics
+      </a>
+      <a routerLink="/settings" routerLinkActive="active">
+        ⚙️ Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      API Connected
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2>AI Knowledge Assistant</h2>
+        <p>Ask questions over your private document knowledge base.</p>
+      </div>
+
+      <button class="ghost-btn">
+        + New Chat
+      </button>
+    </header>
+
+    <section class="content">
+      <router-outlet />
+    </section>
+  </main>
+</div>
